@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>Service temporairement indisponible | NUQYAN</title>
+
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#101010;
+  --surface:#171717;
+  --silver:#dedede;
+  --muted:#898989;
+  --border:rgba(255,255,255,.10);
+}
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 40%,#202020 0%,#151515 45%,#101010 80%);
+  color:#f4f4f4;
+  font-family:Manrope,sans-serif;
+  display:flex;
+  flex-direction:column;
+}
+
+body:after {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  background-image:radial-gradient(#fff .5px,transparent .5px);
+  background-size:5px 5px;
+}
+
+header {
+  position:relative;
+  z-index:2;
+  max-width:1400px;
+  width:100%;
+  margin:auto;
+  padding:26px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  width:155px;
+  height:66px;
+  object-fit:cover;
+  display:block;
+}
+
+.languages {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  border:1px solid var(--border);
+  padding:5px;
+  border-radius:30px;
+  background:#171717;
+}
+
+.languages button {
+  border:0;
+  background:transparent;
+  color:#888;
+  padding:9px 13px;
+  border-radius:22px;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.languages button.active {
+  background:#e5e5e5;
+  color:#111;
+}
+
+main {
+  position:relative;
+  z-index:1;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:65px 20px 85px;
+}
+
+.symbol {
+  width:92px;
+  height:92px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:25px;
+  background:#080808;
+  margin-bottom:35px;
+  box-shadow:0 20px 80px rgba(255,255,255,.035);
+}
+
+.symbol img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.status {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  border:1px solid rgba(218,190,145,.2);
+  background:rgba(218,190,145,.055);
+  color:#d6bb91;
+  padding:9px 16px;
+  border-radius:30px;
+  font-size:10px;
+  letter-spacing:1.7px;
+  font-weight:700;
+  margin-bottom:27px;
+}
+
+.status i {
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#d6bb91;
+  box-shadow:0 0 10px #d6bb91;
+}
+
+h1 {
+  max-width:800px;
+  font-size:clamp(34px,5vw,58px);
+  letter-spacing:-2.5px;
+  line-height:1.2;
+  font-weight:700;
+}
+
+h1 span {
+  color:#a8a8a8;
+}
+
+.description {
+  max-width:560px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+  margin-top:23px;
+}
+
+.support {
+  width:100%;
+  max-width:610px;
+  margin-top:42px;
+  padding:22px 24px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:linear-gradient(135deg,#1b1b1b,#141414);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  text-align:left;
+}
+
+.support h3 {
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+.support p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+}
+
+.contact {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  background:#e5e5e5;
+  color:#111;
+  text-decoration:none;
+  padding:14px 20px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+  transition:.25s;
+}
+
+.contact:hover {
+  background:white;
+  transform:translateY(-2px);
+}
+
+footer {
+  position:relative;
+  z-index:1;
+  width:88%;
+  max-width:1400px;
+  margin:auto auto 0;
+  border-top:1px solid var(--border);
+  padding:24px 0;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  color:#777;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+footer strong {
+  color:#ddd;
+}
+
+footer a {
+  color:#aaa;
+  text-decoration:none;
+}
+
+[dir="rtl"] {
+  font-family:Cairo,sans-serif;
+}
+
+[dir="rtl"] h1 {
+  letter-spacing:0;
+  line-height:1.6;
+}
+
+[dir="rtl"] .support {
+  text-align:right;
+}
+
+@media(max-width:600px) {
+  header {padding:20px 5%}
+  .logo {width:120px;height:55px}
+  main {padding:60px 22px}
+  h1 {letter-spacing:-1.5px}
+  .support {
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .contact {width:100%}
+  footer {
+    flex-direction:column;
+    text-align:center;
+    align-items:center;
+    padding:20px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="https://www.nuqyan.tn/">
+    <img class="logo"
+      src="logo.png"
+      alt="NUQYAN">
+  </a>
+
+  <nav class="languages">
+    <button class="active" data-lang="fr">FR</button>
+    <button data-lang="en">EN</button>
+    <button data-lang="ar">AR</button>
+  </nav>
+</header>
+
+<main>
+
+  <div class="symbol">
+    <img src="logo.png"
+      alt="NUQYAN symbol">
+  </div>
+
+  <div class="status">
+    <i></i>
+    <span id="status">SERVICE TEMPORAIREMENT SUSPENDU</span>
+  </div>
+
+  <h1 id="title">
+    Un instant de pause.<br>
+    <span>Nous revenons bientôt.</span>
+  </h1>
+
+  <p class="description" id="description">
+    Ce site est actuellement indisponible en raison d'une suspension
+    temporaire de son hébergement. Notre équipe reste disponible
+    pour vous accompagner.
+  </p>
+
+  <section class="support">
+    <div>
+      <h3 id="supportTitle">Besoin d'assistance ?</h3>
+      <p id="supportText">
+        Notre équipe est disponible pour vous aider.
+      </p>
+    </div>
+
+    <a href="https://www.nuqyan.tn/" class="contact">
+      <span id="contact">Contacter NUQYAN</span>
+      ↗
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <span>© <span id="year"></span> <strong>NUQYAN</strong></span>
+  <span id="footer">DIGITAL EXPERIENCES · NUQYAN.TN</span>
+</footer>
+
+<script>
+const translations = {
+ fr:{
+  status:"SERVICE TEMPORAIREMENT SUSPENDU",
+  title:'Un instant de pause.<br><span>Nous revenons bientôt.</span>',
+  description:"Ce site est actuellement indisponible en raison d'une suspension temporaire de son hébergement. Notre équipe reste disponible pour vous accompagner.",
+  supportTitle:"Besoin d'assistance ?",
+  supportText:"Notre équipe est disponible pour vous aider.",
+  contact:"Contacter NUQYAN",
+  footer:"DIGITAL EXPERIENCES · NUQYAN.TN"
+ },
+ en:{
+  status:"TEMPORARILY SUSPENDED",
+  title:'A moment of pause.<br><span>We will be back soon.</span>',
+  description:"This website is currently unavailable due to a temporary hosting suspension. Our team remains available to assist you.",
+  supportTitle:"Need assistance?",
+  supportText:"Our team is available to help you.",
+  contact:"Contact NUQYAN",
+  footer:"DIGITAL EXPERIENCES · NUQYAN.TN"
+ },
+ ar:{
+  status:"تم تعليق الخدمة مؤقتاً",
+  title:'استراحة مؤقتة.<br><span>سنعود قريباً.</span>',
+  description:"هذا الموقع غير متاح حالياً بسبب تعليق مؤقت لخدمة الاستضافة. فريقنا مستعد لمساعدتكم وتقديم الدعم اللازم.",
+  supportTitle:"هل تحتاج إلى المساعدة؟",
+  supportText:"فريقنا متاح لمساعدتك.",
+  contact:"تواصل مع NUQYAN",
+  footer:"تجارب رقمية · NUQYAN.TN"
+ }
+};
+
+function setLanguage(lang) {
+ const t=translations[lang];
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+
+ for(const key of [
+  "status","description","supportTitle",
+  "supportText","contact","footer"
+ ]) {
+  document.getElementById(key).textContent=t[key];
+ }
+
+ document.getElementById("title").innerHTML=t.title;
+
+ document.querySelectorAll(".languages button")
+ .forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.lang===lang);
+ });
+}
+
+document.querySelectorAll(".languages button")
+.forEach(btn=>{
+ btn.addEventListener("click",()=>setLanguage(btn.dataset.lang));
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
